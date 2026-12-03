@@ -1,0 +1,55 @@
+name: Metrics
+
+on:
+  schedule:
+    - cron: "0 17 * * *"   # tiap hari jam 00.00 WIB
+  workflow_dispatch:       # bisa dijalankan manual dari tab Actions
+
+jobs:
+  github-metrics:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: lowlighter/metrics@latest
+        with:
+          # ---- Dasar ----
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: AwArrafi
+          filename: github-metrics.svg
+          template: classic
+          config_display: columns          # layout 2 kolom seperti contoh
+          config_timezone: Asia/Jakarta
+          base: header, activity, community, repositories, metadata
+
+          # ---- Contributions calendar (3D isometrik + streak) ----
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: full-year
+
+          # ---- Coding habits (commit per jam & per hari) ----
+          plugin_habits: yes
+          plugin_habits_charts: yes
+          plugin_habits_charts_type: classic
+          plugin_habits_facts: no
+          plugin_habits_days: 14
+          plugin_habits_from: 200
+
+          # ---- Most used languages ----
+          plugin_languages: yes
+          plugin_languages_sections: most-used
+          plugin_languages_details: percentage
+          plugin_languages_limit: 8
+
+          # ---- Mastered technologies (ikon dari topic repo yang kamu star) ----
+          plugin_topics: yes
+          plugin_topics_mode: icons
+          plugin_topics_sort: stars
+          plugin_topics_limit: 0
+
+          # ---- PageSpeed portfolio ----
+          plugin_pagespeed: yes
+          plugin_pagespeed_url: https://awangarrafi.my.id
+          plugin_pagespeed_token: ${{ secrets.PAGESPEED_TOKEN }}   # opsional, tapi bikin lebih stabil
+
+          # ---- Kontribusi ke repo orang lain ----
+          plugin_notable: yes
