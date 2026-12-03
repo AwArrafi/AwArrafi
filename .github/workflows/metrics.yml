@@ -18,7 +18,7 @@ jobs:
           user: AwArrafi
           filename: github-metrics.svg
           template: classic
-          config_display: columns          # layout 2 kolom seperti contoh
+          config_display: large            # layout 2 kolom lebar tetap
           config_timezone: Asia/Jakarta
           base: header, activity, community, repositories, metadata
 
