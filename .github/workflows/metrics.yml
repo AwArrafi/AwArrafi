@@ -26,14 +26,6 @@ jobs:
           plugin_isocalendar: yes
           plugin_isocalendar_duration: full-year
 
-          # ---- Coding habits (commit per jam & per hari) ----
-          plugin_habits: yes
-          plugin_habits_charts: yes
-          plugin_habits_charts_type: classic
-          plugin_habits_facts: no
-          plugin_habits_days: 14
-          plugin_habits_from: 200
-
           # ---- Most used languages ----
           plugin_languages: yes
           plugin_languages_sections: most-used
@@ -50,6 +42,3 @@ jobs:
           plugin_pagespeed: yes
           plugin_pagespeed_url: https://awangarrafi.my.id
           plugin_pagespeed_token: ${{ secrets.PAGESPEED_TOKEN }}   # opsional, tapi bikin lebih stabil
-
-          # ---- Kontribusi ke repo orang lain ----
-          plugin_notable: yes
